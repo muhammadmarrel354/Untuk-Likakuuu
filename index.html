@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Malika ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#fff;
+}
+
+.container{
+    width:90%;
+    max-width:600px;
+}
+
+.hidden{
+    display:none;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+p{
+    line-height:1.8;
+    margin-bottom:15px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    margin:10px;
+}
+
+.next{
+    background:white;
+    color:#ff4d88;
+}
+
+#yesBtn{
+    background:#ff4d88;
+    color:white;
+}
+
+#noBtn{
+    background:white;
+    color:#ff4d88;
+    position:relative;
+}
+
+#typewriter{
+    white-space:pre-line;
+}
+
+.heart{
+    position:fixed;
+    top:-10px;
+    animation:fall linear forwards;
+    font-size:20px;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- PAGE 1 -->
+    <div id="page1">
+        <h1>⚠️ Pengumuman Penting ⚠️</h1>
+
+        <p>
+        Kepada:<br>
+        <b>Septian Malika Ramadanti Atau Likakuuu</b>
+        </p>
+
+        <p>
+        Telah ditemukan seseorang yang mengalami gejala aneh:
+        </p>
+
+        <p>
+        ✅ Senyum sendiri pas lihat chat kamu<br>
+        ✅ Nunggu notif kamu lebih lama dari diskon besar<br>
+        ✅ Tiba-tiba ingat kamu tanpa alasan<br>
+        ✅ Salah fokus kalau nama kamu muncul
+        </p>
+
+        <button class="next" onclick="page2()">
+            Lihat Hasil Investigasi 🔍
+        </button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2" class="hidden">
+        <h1>🔍 Memproses...</h1>
+        <h2 id="loading">0%</h2>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div id="page3" class="hidden">
+        <div id="typewriter"></div>
+
+        <div id="question" class="hidden">
+            <h2 style="margin-top:25px;">
+                Gasss pacaran? ❤️
+            </h2>
+
+            <button id="yesBtn" onclick="accepted()">
+                Gass ❤️
+            </button>
+
+            <button id="noBtn">
+                Nggak 😅
+            </button>
+        </div>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div id="page4" class="hidden">
+        <h1>YEAYYYY ❤️🥹</h1>
+
+        <p>
+        Terima kasih sudah menerima perasaanku.
+        </p>
+
+        <p>
+        Aku nggak janji akan jadi orang yang sempurna,
+        tapi aku janji akan selalu berusaha menjadi seseorang
+        yang bisa membuatmu tersenyum lebih sering dari sebelumnya.
+        </p>
+
+        <h2>❤️❤️❤️</h2>
+    </div>
+
+</div>
+
+<script>
+
+function page2(){
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+
+    let percent = 0;
+
+    let interval = setInterval(()=>{
+        percent += 10;
+        document.getElementById("loading").innerText = percent + "%";
+
+        if(percent >= 100){
+            clearInterval(interval);
+
+            setTimeout(()=>{
+                document.getElementById("page2").classList.add("hidden");
+                document.getElementById("page3").classList.remove("hidden");
+                typeText();
+            },1000);
+        }
+    },250);
+}
+
+const text = `
+Hai, Malika.
+
+Mungkin ini cara yang sedikit berbeda untuk menyampaikan sesuatu dan bukan marrel yang biasanya.
+
+Tapi aku ingin kamu tahu kalau selama ini ada satu hal yang selalu berhasil membuat hariku terasa lebih baik.
+
+Yaitu kamu.
+
+Aku suka tingkah lucumu.
+
+Aku suka sifat baikmu.
+
+Aku suka bagaimana kehadiranmu bisa membuat hari yang biasa terasa jauh lebih berwarna.
+
+Dan semakin lama aku mengenalmu, semakin aku yakin kalau perasaan ini bukan hanya sekadar kagum.
+
+Karena itu...
+
+Terima kasih sudah menerimaku.
+
+Septian Malika Ramadanti Atau Likakuuu ❤️
+`;
+
+function typeText(){
+
+    let i = 0;
+
+    let speed = 40;
+
+    let target = document.getElementById("typewriter");
+
+    let interval = setInterval(()=>{
+
+        target.innerHTML += text.charAt(i);
+
+        i++;
+
+        if(i >= text.length){
+
+            clearInterval(interval);
+
+            document.getElementById("question")
+            .classList.remove("hidden");
+        }
+
+    },speed);
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("touchstart",moveButton);
+noBtn.addEventListener("mouseover",moveButton);
+
+function moveButton(){
+
+    let x = Math.random() * (window.innerWidth - 150);
+
+    let y = Math.random() * (window.innerHeight - 80);
+
+    noBtn.style.position="fixed";
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+}
+
+function accepted(){
+
+    document.getElementById("page3").classList.add("hidden");
+
+    document.getElementById("page4").classList.remove("hidden");
+
+    setInterval(createHeart,300);
+}
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.animationDuration=
+    (Math.random()*3+2)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },5000);
+}
+
+</script>
+
+</body>
+</html>
